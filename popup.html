@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calendar Time Share</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img src="icons/icon48.png" alt="" />
+        <div>
+          <h1>Calendar Time Share</h1>
+          <p>Drag across the calendar to offer times.</p>
+        </div>
+      </div>
+      <button id="today" class="secondary">Today</button>
+    </header>
+
+    <section class="toolbar" aria-label="Calendar controls">
+      <button id="previous" class="icon" aria-label="Previous week">‹</button>
+      <strong id="week-label"></strong>
+      <button id="next" class="icon" aria-label="Next week">›</button>
+      <label class="timezone-control">
+        Time zone
+        <select id="timezone" aria-label="Calendar time zone">
+          <option value="PT">PT — Pacific</option>
+          <option value="MT">MT — Mountain</option>
+          <option value="CT">CT — Central</option>
+          <option value="ET">ET — Eastern</option>
+          <option value="AT">AT — Atlantic</option>
+          <option value="AKT">AKT — Alaska</option>
+          <option value="HST">HST — Hawaii</option>
+          <option value="UTC">UTC</option>
+          <option value="UK">UK — London</option>
+          <option value="CET">CET — Europe</option>
+          <option value="IST">IST — India</option>
+          <option value="GST">GST — Gulf</option>
+          <option value="SGT">SGT — Singapore</option>
+          <option value="HKT">HKT — Hong Kong</option>
+          <option value="JST">JST — Japan</option>
+          <option value="KST">KST — Korea</option>
+          <option value="AET">AET — Sydney</option>
+          <option value="NZT">NZT — Auckland</option>
+        </select>
+      </label>
+      <label class="slot-control">
+        Slot
+        <select id="slot-size" aria-label="Time slot interval">
+          <option value="15">15 min</option>
+          <option value="30">30 min</option>
+        </select>
+      </label>
+      <button id="refresh" class="secondary">Refresh</button>
+    </section>
+
+    <main>
+      <div id="status" class="status">Connecting to Google Calendar…</div>
+      <div id="calendar" class="calendar" hidden>
+        <div class="corner"></div>
+        <div id="day-headings" class="day-headings"></div>
+        <div class="all-day-label">all-day</div>
+        <div id="all-day-events" class="all-day-events"></div>
+        <div id="time-labels" class="time-labels"></div>
+        <div id="days" class="days"></div>
+      </div>
+    </main>
+
+    <footer>
+      <div class="selection-header">
+        <strong>Times to share</strong>
+        <button id="clear" class="link">Clear</button>
+      </div>
+      <div id="selections" class="selections"><span class="empty">No times selected yet</span></div>
+      <div class="actions">
+        <span class="auto-email">Selections sync to your open email draft</span>
+        <button id="copy" class="secondary" disabled>Copy</button>
+      </div>
+      <div id="toast" role="status" aria-live="polite"></div>
+    </footer>
+    <script src="popup.js"></script>
+  </body>
+</html>
